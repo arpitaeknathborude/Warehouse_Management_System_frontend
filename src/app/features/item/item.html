@@ -1,0 +1,78 @@
+<div class="page">
+
+  @if (!showForm()) {
+    <div>
+      <div class="header">
+        <h2>Item List</h2>
+        <button class="create-btn" (click)="openForm()">+ Create Item</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>SKU</th>
+            <th>Description</th>
+            <th>Unit</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of items(); track item.itemID) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.sku }}</td>
+              <td>{{ item.description }}</td>
+              <td>{{ item.unitOfMeasure }}</td>
+
+              <td>
+                <span 
+                  [class.active]="item.status === 'Active'"
+                  [class.inactive]="item.status === 'Inactive'">
+                  {{ item.status }}
+                </span>
+              </td>
+
+              <td>
+                <button class="edit" (click)="edit(item)">Edit</button>
+                <button class="delete" (click)="delete(item.itemID)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 20px;">
+                No items found. Click "+ Create Item" to add one.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (showForm()) {
+    <div class="form-container">
+      <div class="form-box">
+        <h2>{{ isEdit() ? 'Edit Item' : 'Create Item' }}</h2>
+
+        <input [(ngModel)]="formData.name" placeholder="Name" />
+        <input [(ngModel)]="formData.sku" placeholder="SKU" />
+        <input [(ngModel)]="formData.description" placeholder="Description" />
+        <input [(ngModel)]="formData.unitofMeasure" placeholder="Unit" />
+
+        <select [(ngModel)]="formData.status">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+
+        <div class="btn-group">
+          <button class="save" (click)="save()">Save</button>
+          <button class="cancel" (click)="showForm.set(false)">Cancel</button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

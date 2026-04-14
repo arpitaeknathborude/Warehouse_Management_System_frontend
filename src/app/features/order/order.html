@@ -1,0 +1,71 @@
+<div class="page-container">
+ 
+  <!-- ===================== -->
+  <!-- ORDER LIST SECTION -->
+  <!-- ===================== -->
+  <div *ngIf="!showForm()">
+ 
+    <h2>Order List</h2>
+ 
+    <button (click)="openCreate()" class="create-btn">
+      + Create Order
+    </button>
+ 
+    <table border="1">
+      <tr>
+        <th>Customer</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+ 
+      <tr *ngFor="let order of orders()">
+        <td>{{order.customerName}}</td>
+        <td>{{order.orderDate | date}}</td>
+        <td>{{order.status}}</td>
+        <td>
+          <button (click)="editOrder(order)">Edit</button>
+          <button (click)="deleteOrder(order.orderID)">Delete</button>
+        </td>
+      </tr>
+    </table>
+ 
+  </div>
+ 
+ 
+  <!-- ===================== -->
+  <!-- FORM SECTION -->
+  <!-- ===================== -->
+  <div *ngIf="showForm()" class="form-container">
+ 
+    <div>
+      <h3>{{isEdit() ? 'Edit' : 'Create'}} Order</h3>
+ 
+      <input [(ngModel)]="newOrder().CustomerName" placeholder="Customer Name"><br>
+      <input [(ngModel)]="newOrder().DeliveryAddress" placeholder="Address"><br>
+      <input type="date" [(ngModel)]="newOrder().OrderDate"><br>
+      <input type="date" [(ngModel)]="newOrder().RequiredDate"><br>
+ 
+      <div *ngFor="let item of newOrder().Items; let i = index">
+        <select [(ngModel)]="item.ItemID">
+          <option *ngFor="let it of itemsList()" [value]="it.itemID">
+            {{it.name}}
+          </option>
+        </select>
+ 
+        <input type="number" [(ngModel)]="item.Quantity">
+        <button (click)="removeItem(i)">x</button>
+      </div>
+ 
+      <button (click)="addItem()">+ Add Item</button><br><br>
+ 
+      <button *ngIf="!isEdit()" (click)="createOrder()">Save</button>
+      <button *ngIf="isEdit()" (click)="updateOrder()">Update</button>
+      <button (click)="closeForm()">Cancel</button>
+ 
+    </div>
+ 
+  </div>
+ 
+</div>
+ 

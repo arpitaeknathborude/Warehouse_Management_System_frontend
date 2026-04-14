@@ -1,0 +1,68 @@
+<div class="page">
+  @if (!showForm()) {
+    <div class="card">
+      <div class="header">
+        <h2>Zone List</h2>
+        <button class="create-btn" (click)="openForm()">+ Create Zone</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Warehouse</th>
+            <th>Zone Type</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (z of zones(); track z.zoneID) {
+            <tr>
+              <td>{{ z.name }}</td>
+              <td>{{ z.warehouseName }}</td>
+              <td>{{ z.zoneType }}</td>
+              <td>
+                <button class="edit" (click)="edit(z)">Edit</button>
+                <button class="delete" (click)="delete(z.zoneID)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" style="text-align: center;">No zones found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (showForm()) {
+    <div class="form-container">
+      <div class="form-box">
+        <h2>{{ isEdit() ? 'Edit Zone' : 'Create Zone' }}</h2>
+        
+        <input [(ngModel)]="formData.name" placeholder="Zone Name" />
+
+        <select [(ngModel)]="formData.warehouseID">
+          <option value="">Select Warehouse</option>
+          @for (w of warehouses(); track w.warehouseID) {
+            <option [value]="w.warehouseID">{{ w.name }}</option>
+          }
+        </select>
+
+        <select [(ngModel)]="formData.zoneType">
+          <option value="">Select Zone Type</option>
+          <option value="Storage">Storage</option>
+          <option value="Picking">Picking</option>
+          <option value="Packing">Packing</option>
+          <option value="Inbound">Inbound</option>
+        </select>
+
+        <div class="btn-group">
+          <button class="save" (click)="save()">Save</button>
+          <button class="cancel" (click)="closeForm()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

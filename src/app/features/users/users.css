@@ -1,0 +1,190 @@
+/* body {
+
+  background: #0f172a;
+
+  color: white;
+
+}
+
+.container {
+
+  max-width: 900px;
+
+  margin: auto;
+
+  padding: 20px;
+
+}
+  */
+  
+ 
+
+
+/* form */
+
+
+input, select {
+  width: 100%;
+  padding: 8px ;
+  margin: 10px 0;
+  
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: white;
+}
+  
+/* table */
+
+table {
+
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background-color: #111827;
+  color: white;
+
+}
+
+th, td {
+
+  padding: 12px;
+  border-bottom: 1px solid #374151;
+  text-align: left;
+
+}
+
+tr:hover{
+  background-color: #1f2937;
+}
+/* glow button */
+
+.glow-btn {
+
+  background: linear-gradient(45deg, #00f5ff, #7c3aed);
+
+  color: white;
+
+  border: none;
+
+  padding: 10px;
+
+  border-radius: 8px;
+
+  box-shadow: 0 0 10px #00f5ff;
+
+  cursor: pointer;
+
+}
+
+.glow-btn:hover {
+
+  box-shadow: 0 0 20px #00f5ff;
+
+}
+
+/* edit */
+
+.edit-btn {
+  background-color: #22c55e;  
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+/* delete */
+
+.delete-btn {
+  background-color: #ef4444;   
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+.edit-btn, .delete-btn {
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+
+.edit-btn:hover{
+  background-color: #16a34a;
+}
+.delete-btn:hover{
+  background-color: #dc2626;
+}
+.role-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+ 
+/* colors */
+.admin {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff4d4d;
+}
+ 
+.supervisor {
+  background: rgba(0, 123, 255, 0.2);
+  color: #4da6ff;
+}
+ 
+.operator {
+  background: rgba(0, 200, 83, 0.2);
+  color: #33cc66;
+}
+ 
+.inventory {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
+ 
+.logistics {
+  background: rgba(156, 39, 176, 0.2);
+  color: #c77dff;
+}
+ 
+
+
+.page-bg {
+  background-color: #0f172a; /* dark */
+  min-height: 100vh;
+  padding: 30px;
+}
+ .center-form {
+  width: 350px;
+  margin: 0 auto; /* center horizontally */
+ z-index: 10000;
+ pointer-events: auto;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 10px;
+   position: relative;
+  color: white;
+}
+ 
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+ 
+.create-btn {
+  background: #00c6ff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+ 

@@ -1,0 +1,95 @@
+<div class="page-bg">
+ 
+  <!-- 🔵 USERS LIST -->
+  @if (!showForm) {
+ 
+    <div class="table-container">
+ 
+      <div class="header">
+        <h2 style="color: white;">Users List</h2>
+        <button class="glow-btn" (click)="openCreate()">
+          + Create User
+        </button>
+      </div>
+ 
+      <table>
+        <thead>
+          <tr>
+            <th style="background-color: rgb(57, 57, 122); color: black;">Name</th>
+            <th style="background-color: rgb(57, 57, 122); color: black;">Email</th>
+            <th style="background-color: rgb(57, 57, 122); color: black;">Role</th>
+            <th style="background-color: rgb(57, 57, 122); color: black;">Phone</th>
+            <th style="background-color: rgb(57, 57, 122); color: black;">Action</th>
+          </tr>
+        </thead>
+ 
+        <tbody>
+          @for (user of users(); track user.email) {
+            <tr>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+ 
+              <td>
+                <span class="role-badge"
+                  [class.admin]="user.role === 'Admin'"
+                  [class.supervisor]="user.role === 'Supervisor'"
+                  [class.operator]="user.role === 'Operator'"
+                  [class.inventory]="user.role === 'Inventory'"
+                  [class.logistics]="user.role === 'Logistics'">
+                  {{ user.role }}
+                </span>
+              </td>
+ 
+              <td>{{ user.phone }}</td>
+ 
+              <td>
+                <button class="edit-btn" (click)="onEdit(user)">Edit</button>
+                <button class="delete-btn" (click)="onDelete(user)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+ 
+    </div>
+  }
+ 
+  <!-- 🟣 FORM -->
+  @if (showForm) {
+ 
+    <div class="center-form">
+ 
+      <h2>{{ editMode ? 'Update User' : 'User Management' }}</h2>
+ 
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+ 
+        <input type="text" placeholder="Name" formControlName="name" />
+        <input type="email" placeholder="Email" formControlName="email" />
+        <input type="text" placeholder="Phone" formControlName="phone" />
+        <input type="password" placeholder="Password" formControlName="password" />
+ 
+        <select formControlName="role">
+          <option value="">Select Role</option>
+          <option value="Admin">Admin</option>
+          <option value="Supervisor">Supervisor</option>
+          <option value="Operator">Operator</option>
+          <option value="InventoryPlanner">InventoryPlanner</option>
+          <option value="Logistics">Logistics</option>
+        </select>
+ 
+        <div class="btn-group">
+          <button type="button" class="glow-btn" (click)="onSubmit()">
+            {{ editMode ? 'Update' : 'Create User' }}
+          </button>
+ 
+          <button type="button" class="delete-btn" (click)="closeForm()">
+            Cancel
+          </button>
+        </div>
+ 
+      </form>
+    </div>
+  }
+ 
+</div>
+ 

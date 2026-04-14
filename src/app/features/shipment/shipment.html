@@ -1,0 +1,65 @@
+<div class="container">
+  <h2>Shipment List</h2>
+  
+  <button class="create-btn" (click)="create()">+ Create Shipment</button>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Carrier</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of shipments(); track s.shipmentID) {
+        <tr>
+          <td>{{ s.orderID }}</td>
+          <td>{{ s.carrier }}</td>
+          <td>
+            <span class="status-badge" [attr.data-status]="s.status">
+              {{ s.status }}
+            </span>
+          </td>
+          <td>
+            <button class="edit-btn" (click)="edit(s)">Edit</button>
+            <button class="delete-btn" (click)="delete(s.shipmentID)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" style="text-align: center; padding: 20px;">
+            No shipments found.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (editId()) {
+    <div class="edit-section">
+      <h3>Edit Shipment (ID: {{ editId() }})</h3>
+      
+      <div class="form-group">
+        <label>Status</label>
+        <select [(ngModel)]="updateData.status">
+          <option value="Created">Created</option>
+          <option value="Dispatched">Dispatched</option>
+          <option value="InTransit">InTransit</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Delivery Date</label>
+        <input type="date" [(ngModel)]="updateData.deliveryDate">
+      </div>
+
+      <div class="btn-group">
+        <button class="save-btn" (click)="update()">Save</button>
+        <button class="cancel-btn" (click)="editId.set(0)">Cancel</button>
+      </div>
+    </div>
+  }
+</div>

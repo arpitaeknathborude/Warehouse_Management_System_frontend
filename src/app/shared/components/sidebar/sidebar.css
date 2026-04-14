@@ -1,0 +1,117 @@
+.sidebar {
+ 
+  width: 240px;
+ 
+  height: 100vh;
+ 
+  background: #0f172a;
+ 
+  color: white;
+ 
+  padding: 20px 16px;
+ 
+  display: flex;
+ 
+  flex-direction: column;
+ 
+  position: fixed;
+ 
+  top: 0;
+ 
+  left: 0;
+ 
+  overflow-y: auto;
+ 
+}
+ 
+/* Logo */
+ 
+.logo {
+ 
+  font-size: 22px;
+ 
+  font-weight: 600;
+ 
+  margin-bottom: 8px;
+ 
+}
+ 
+/* Role */
+ 
+.role {
+ 
+  font-size: 14px;
+ 
+  color: #94a3b8;
+ 
+  margin-bottom: 25px;
+ 
+}
+ 
+/* Section title */
+ 
+.section-title {
+ 
+  margin-top: 24px;
+ 
+  margin-bottom: 10px;
+ 
+  font-size: 11px;
+ 
+  color: #64748b;
+ 
+  letter-spacing: 1px;
+ 
+}
+ 
+/* First section little less gap */
+ 
+.section-title:first-of-type {
+ 
+  margin-top: 10px;
+ 
+}
+ 
+/* Links */
+ 
+a {
+ 
+  display: flex;
+ 
+  align-items: center;
+ 
+  gap: 8px;
+ 
+  padding: 10px 12px;
+ 
+  margin-bottom: 6px;
+ 
+  border-radius: 6px;
+ 
+  text-decoration: none;
+ 
+  color: #e2e8f0;
+ 
+  font-size: 14px;
+ 
+  transition: 0.2s;
+ 
+}
+ 
+/* Hover */
+ 
+a:hover {
+ 
+  background: #1e293b;
+ 
+}
+ 
+/* Active (optional) */
+ 
+a.active {
+ 
+  background: #334155;
+ 
+}
+ 
+ 

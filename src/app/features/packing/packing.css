@@ -1,0 +1,109 @@
+/* PAGE */
+.container {
+  background: #0f172a;
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+ 
+/* TITLE */
+h2 {
+  margin-bottom: 10px;
+}
+ 
+/* CREATE BUTTON */
+button {
+  background: linear-gradient(90deg, #00c6ff, #4facfe);
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+ 
+/* TABLE BOX */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-radius: 12px;
+  overflow: hidden;
+}
+ 
+/* HEADER ROW (important for that grey strip look) */
+thead {
+  background: rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(6px);
+}
+ 
+/* HEADER TEXT */
+th {
+  padding: 12px;
+  text-align: left;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+ 
+/* DATA CELLS */
+td {
+  padding: 12px;
+  color: #cbd5f5;
+}
+ 
+/* ROW HOVER */
+tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+  transition: 0.2s;
+}
+ 
+/* STATUS BADGE */
+td:nth-child(4) {
+  font-weight: bold;
+}
+ 
+/* EDIT BUTTON */
+button:first-child {
+  background: limegreen;
+  margin-right: 5px;
+}
+ 
+/* DELETE BUTTON */
+button:last-child {
+  background: tomato;
+}
+ 
+/* FORM */
+.form-box {
+  width: 400px;
+  margin: 30px auto;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+ 
+/* INPUTS */
+.form-box input,
+.form-box select {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+ 
+/* FORM BUTTONS */
+.form-box button {
+  width: 48%;
+}
+ 
+.form-box button:first-child {
+  background: #00c6ff;
+}
+ 
+.form-box button:last-child {
+  background: red;
+}
+ 

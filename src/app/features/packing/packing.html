@@ -1,0 +1,68 @@
+<div class="container">
+  @if (!showForm()) {
+    <div>
+      <div class="header">
+        <h2>Packing List</h2>
+        <button (click)="openCreate()">+ Create Package</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Package Type</th>
+            <th>Weight</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of packings(); track p.packID) {
+            <tr>
+              <td>{{ p.orderID }}</td>
+              <td>{{ p.packageType }}</td>
+              <td>{{ p.weight }}</td>
+              <td>{{ p.status }}</td>
+              <td>
+                <button (click)="openEdit(p)">Edit</button>
+                <button (click)="delete(p.packID)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 20px;">
+                No packing records found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (showForm()) {
+    <div class="form-box">
+      <h2>{{ isEdit() ? 'Edit Package' : 'Create Package' }}</h2>
+
+      <select [(ngModel)]="newPacking.orderID">
+        <option value="">Select Order</option>
+        @for (o of orders(); track o.orderID) {
+          <option [value]="o.orderID">{{ o.orderNumber }}</option>
+        }
+      </select>
+
+      <input type="text" [(ngModel)]="newPacking.packageType" placeholder="Package Type">
+      <input type="number" [(ngModel)]="newPacking.weight" placeholder="Weight">
+
+      <select [(ngModel)]="newPacking.status">
+        <option value="Packed">Packed</option>
+        <option value="Shipped">Shipped</option>
+      </select>
+
+      <div class="btn-group">
+        <button (click)="save()">Save</button>
+        <button (click)="showForm.set(false)">Cancel</button>
+      </div>
+    </div>
+  }
+</div>

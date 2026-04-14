@@ -1,0 +1,77 @@
+<div class="login-wrapper">
+<div class="login-card">
+<h1>Login</h1>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" aria-label="Login form">
+<!-- Email -->
+<div class="input-group">
+<input
+
+          id="email"
+
+          type="email"
+
+          formControlName="email"
+
+          required
+
+          aria-describedby="email-error"
+
+        />
+<label for="email">Email</label>
+</div>
+
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+<p id="email-error" class="error">Enter valid email</p>
+
+      }
+<!-- Password -->
+<div class="input-group password-group">
+<input
+
+          id="password"
+
+          [type]="showPassword() ? 'text' : 'password'"
+
+          formControlName="password"
+
+          required
+
+          aria-describedby="password-error"
+
+        />
+<label for="password">Password</label>
+<button
+
+          type="button"
+
+          class="toggle-btn"
+
+          (click)="togglePassword()"
+
+          aria-label="Toggle password visibility"
+>
+
+          👁
+</button>
+</div>
+
+      @if (form.controls.password.invalid && form.controls.password.touched) {
+<p id="password-error" class="error">Password required</p>
+
+      }
+<!-- Submit -->
+<button
+
+        type="submit"
+
+        class="glow-btn"
+
+        [disabled]="form.invalid || loading()"
+>
+
+        @if (loading()) { Loading... } @else { SUBMIT }
+</button>
+</form>
+</div>
+</div>
+ 

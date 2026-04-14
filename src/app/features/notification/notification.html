@@ -1,0 +1,55 @@
+<div class="page-container">
+
+  <h2>Notifications</h2>
+
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Message</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (n of notifications(); track n.notificationID) {
+        <tr>
+          <td [class.unread]="n.status === 'Unread'">
+            {{ n.message }}
+          </td>
+
+          <td>{{ n.category }}</td>
+
+          <td>
+            <span class="badge" 
+              [class.unread-badge]="n.status === 'Unread'"
+              [class.read-badge]="n.status === 'Read'">
+              {{ n.status }}
+            </span>
+          </td>
+
+          <td>{{ n.createdDate | date:'short' }}</td>
+
+          <td>
+            @if (n.status === 'Unread') {
+              <button 
+                (click)="markAsRead(n.notificationID)"
+                class="btn-primary">
+                Mark Read
+              </button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 2rem;">
+            No notifications at this time.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+</div>

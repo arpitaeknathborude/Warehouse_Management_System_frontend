@@ -1,0 +1,170 @@
+.dashboard {
+ 
+  display: grid;
+ 
+  grid-template-columns: repeat(4, 1fr);
+ 
+  gap: 20px;
+ 
+  padding: 20px;
+ 
+}
+ 
+.card {
+ 
+  border-radius: 15px;
+ 
+  padding: 20px;
+ 
+  color: white;
+ 
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+ 
+  transition: 0.3s;
+ 
+}
+ 
+.card:hover {
+ 
+  transform: translateY(-5px);
+ 
+}
+ 
+.card h4 {
+ 
+  font-size: 16px;
+ 
+  margin-bottom: 10px;
+ 
+}
+ 
+.card h2 {
+ 
+  font-size: 28px;
+ 
+}
+ 
+.card p {
+ 
+  font-size: 14px;
+ 
+  opacity: 0.8;
+ 
+}
+ 
+/* colors */
+ 
+.blue { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+ 
+.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+ 
+.orange { background: linear-gradient(135deg, #f97316, #fb923c); }
+ 
+.red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+ 
+.cyan { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+ 
+.purple { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+ 
+.big {
+ 
+  grid-column: span 2;
+ 
+}
+ 
+/* charts */
+ 
+.chart-container {
+ 
+  background: white;
+ 
+  padding: 20px;
+ 
+  border-radius: 15px;
+ 
+  margin: 20px;
+ 
+}
+ 
+.chart-section {
+ 
+  display: flex;
+ 
+  gap: 30px;
+ 
+  padding: 20px;
+ 
+}
+ 
+/* Left = Bar chart */
+ 
+.chart-left {
+ 
+  flex: 3;
+ 
+  background: #ffffff;
+ 
+  padding: 20px;
+ 
+  border-radius: 10px;
+ 
+  border: 1px solid #e5e7eb;
+ 
+}
+ 
+/* Right = Pie chart */
+ 
+.chart-right {
+ 
+  flex: 1.2;
+ 
+  background: #ffffff;
+ 
+  padding: 20px;
+ 
+  border-radius: 10px;
+ 
+  border: 1px solid #e5e7eb;
+ 
+  display: flex;
+ 
+  flex-direction: column;
+ 
+  align-items: center;
+ 
+}
+ 
+/* Titles */
+ 
+.chart-left h3,
+ 
+.chart-right h3 {
+ 
+  margin-bottom: 15px;
+ 
+  font-size: 16px;
+ 
+  font-weight: 600;
+ 
+}
+ 
+/* Sizes */
+ 
+.chart-left canvas {
+ 
+  width: 100% !important;
+ 
+  height: 300px !important;
+ 
+}
+ 
+.chart-right canvas {
+ 
+  width: 180px !important;
+ 
+  height: 180px !important;
+ 
+}
+ 
+ 
+ 

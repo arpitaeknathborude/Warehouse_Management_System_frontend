@@ -1,0 +1,149 @@
+/* PAGE BACKGROUND */
+.container {
+  background: #0f172a;
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+ 
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+ 
+/* CREATE BUTTON */
+.create-btn {
+  background: linear-gradient(90deg, #00c6ff, #4facfe);
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,255,255,0.4);
+}
+ 
+/* TABLE MAIN BOX */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-radius: 12px;
+  overflow: hidden;
+}
+ 
+/* TABLE HEADER (IMPORTANT — same as item page) */
+thead {
+  background: rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(6px);
+}
+ 
+th {
+  padding: 12px;
+  text-align: left;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+ 
+/* TABLE BODY */
+td {
+  padding: 12px;
+  color: #cbd5f5;
+}
+ 
+/* ROW HOVER */
+tbody tr {
+  transition: 0.2s;
+}
+ 
+tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+ 
+/* STATUS BADGE */
+.status {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: white;
+}
+ 
+/* STATUS COLORS */
+.status.created {
+  background: gray;
+}
+ 
+.status.inprogress {
+  background: orange;
+}
+ 
+.status.completed {
+  background: limegreen;
+}
+ 
+/* BUTTONS */
+.edit {
+  background: limegreen;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+ 
+.delete {
+  background: tomato;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+ 
+/* FORM CENTER */
+.form-box {
+  width: 400px;
+  margin: auto;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 30px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+ 
+/* INPUTS */
+.form-box input,
+.form-box select {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+ 
+/* BUTTON GROUP */
+.btns {
+  display: flex;
+  justify-content: space-between;
+}
+ 
+/* SAVE BUTTON */
+.save {
+  background: linear-gradient(90deg, #00c6ff, #4facfe);
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+}
+ 
+/* CANCEL BUTTON */
+.cancel {
+  background: red;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+}
+ 

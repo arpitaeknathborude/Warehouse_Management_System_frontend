@@ -1,0 +1,94 @@
+.navbar {
+
+  height: 60px;
+
+  background: #0f172a;
+
+  color: white;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  border-bottom: 1px solid #1f2937;
+
+}
+
+/* LEFT */
+
+.left h3 {
+
+  margin: 0;
+
+}
+
+/* RIGHT */
+
+.right {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+}
+
+/* ICON */
+
+.icon {
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+}
+
+/* PROFILE */
+
+.profile {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+}
+
+.profile i {
+
+  font-size: 20px;
+
+}
+
+/* BUTTON */
+
+.logout {
+
+  background: #ef4444;
+
+  border: none;
+
+  padding: 6px 12px;
+
+  color: white;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+.logout:hover {
+
+  background: #dc2626;
+
+}
+ 

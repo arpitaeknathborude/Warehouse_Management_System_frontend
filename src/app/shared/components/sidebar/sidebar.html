@@ -1,0 +1,72 @@
+ <aside class="sidebar">
+<h2 class="logo">Warehouse</h2>
+<p class="role">👤 {{ role() }}</p>
+<nav>
+<!-- ADMIN -->
+ @if (role() === 'Admin') {
+<!-- ===== MAIN ===== -->
+<p class="section-title">MAIN</p>
+<a routerLink="/dashboard">📊 Dashboard</a>
+<a routerLink="/users">👥 Users</a>
+<!-- ===== WAREHOUSE SETUP ===== -->
+<p class="section-title">WAREHOUSE SETUP</p>
+<a routerLink="/warehouse">🏢 Warehouse</a>
+<a routerLink="/zone">📦 Zone</a>
+<a routerLink="/binlocation">📍 Bin Location</a>
+<!-- ===== INBOUND ===== -->
+<p class="section-title">INBOUND</p>
+<a routerLink="/item">📥 Item</a>
+<a routerLink="/inbound">📥 Inbound Receipt</a>
+<a routerLink="/putaway">📌 PutAway</a>
+<!-- ===== INVENTORY ===== -->
+<p class="section-title">INVENTORY</p>
+<a routerLink="/inventory">📊 Inventory Balance</a>
+<!-- ===== OUTBOUND ===== -->
+<p class="section-title">OUTBOUND</p>
+<a routerLink="/order">🧾 Order</a>
+<a routerLink="/picktask">📋 Pick Task</a>
+<a routerLink="/packing">📦 Packing</a>
+<a routerLink="/shipment">🚚 Shipment</a>
+<!-- ===== OTHERS ===== -->
+<p class="section-title">ADMINISTRATION</p>
+<a routerLink="/notification">🔔 Notification</a>
+<a routerLink="/auditlog">🧾 Audit Log</a>
+
+ }
+ 
+<!-- SUPERVISOR -->
+ 
+    @if (role() === 'Supervisor') {
+<p class="title">SUPERVISOR</p>
+<a routerLink="/dashboard">Dashboard</a>
+<a routerLink="/tasks">Tasks</a>
+ 
+    }
+<!-- OPERATOR -->
+ 
+    @if (role() === 'Operator') {
+<p class="title">OPERATOR</p>
+<a routerLink="/dashboard">Dashboard</a>
+<a routerLink="/pick">Pick Tasks</a>
+ 
+    }
+<!-- INVENTORY -->
+ 
+    @if (role() === 'Inventory') {
+<p class="title">INVENTORY</p>
+<a routerLink="/dashboard">Dashboard</a>
+<a routerLink="/inventory">Stock</a>
+ 
+    }
+<!-- LOGISTICS -->
+ 
+    @if (role() === 'Logistics') {
+<p class="title">LOGISTICS</p>
+<a routerLink="/dashboard">Dashboard</a>
+<a routerLink="/shipment">Shipments</a>
+ 
+    }
+</nav>
+</aside>
+ 
+ 

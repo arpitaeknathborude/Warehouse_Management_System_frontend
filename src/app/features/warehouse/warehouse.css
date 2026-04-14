@@ -1,0 +1,236 @@
+.page {
+ 
+  background: #0f1b2b;
+ 
+  min-height: 100vh;
+ 
+  padding: 20px;
+ 
+  color: white;
+ 
+}
+
+/* CARD (LIST VIEW) */
+
+.card {
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  color: white;
+
+}
+
+/* HEADER */
+
+.header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 15px;
+
+}
+
+/* CREATE BUTTON */
+
+.create-btn {
+
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+
+  border: none;
+
+  padding: 10px 15px;
+
+  border-radius: 8px;
+
+  color: white;
+
+  cursor: pointer;
+
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+
+}
+
+/* TABLE */
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+}
+
+thead {
+
+  background: #334155;
+
+}
+
+th, td {
+
+  padding: 10px;
+
+  text-align: left;
+
+}
+
+/* STATUS BADGE */
+
+.badge {
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+}
+
+.badge.active {
+
+  background: green;
+
+}
+
+.badge.inactive {
+
+  background: red;
+
+}
+
+/* ACTION BUTTONS */
+
+.edit {
+
+  background: limegreen;
+
+  margin-right: 5px;
+
+  padding: 5px 10px;
+
+  border: none;
+
+  border-radius: 5px;
+
+}
+
+.delete {
+
+  background: tomato;
+
+  padding: 5px 10px;
+
+  border: none;
+
+  border-radius: 5px;
+
+}
+
+/* FORM CENTER */
+
+.form-container {
+
+  height: 80vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+/* FORM BOX */
+
+.form-box {
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+
+  padding: 30px;
+
+  border-radius: 12px;
+
+  width: 350px;
+
+  color: white;
+
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+
+}
+
+.form-box h2 {
+
+  text-align: center;
+
+  margin-bottom: 15px;
+
+}
+
+/* INPUT */
+
+.form-box input,
+
+.form-box select {
+
+  width: 100%;
+
+  padding: 10px;
+
+  margin: 10px 0;
+
+  border-radius: 6px;
+
+  border: none;
+
+}
+
+/* BUTTON GROUP */
+
+.btn-group {
+
+  display: flex;
+
+  justify-content: space-between;
+
+}
+
+/* SAVE BUTTON */
+
+.save {
+
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+
+  border: none;
+
+  padding: 10px;
+
+  border-radius: 6px;
+
+  color: white;
+
+  box-shadow: 0 0 10px cyan;
+
+}
+
+/* CANCEL BUTTON */
+
+.cancel {
+
+  background: #ef4444;
+
+  border: none;
+
+  padding: 10px;
+
+  border-radius: 6px;
+
+  color: white;
+
+}
+ 

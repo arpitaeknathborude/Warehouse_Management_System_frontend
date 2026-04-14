@@ -1,0 +1,189 @@
+.page {
+ 
+  background: #0f1b2b;
+ 
+  min-height: 100vh;
+ 
+  padding: 20px;
+ 
+  color: white;
+ 
+}
+
+.card {
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  color: white;
+
+}
+
+.header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 15px;
+
+}
+
+.create-btn {
+
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+
+  border: none;
+
+  padding: 10px 15px;
+
+  border-radius: 8px;
+
+  color: white;
+
+  cursor: pointer;
+
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+
+}
+
+table {
+
+  width: 100%;
+
+}
+
+th, td {
+
+  padding: 12px;
+
+}
+
+ .badge {
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+}
+
+.active {
+
+  background: green;
+
+}
+
+.inactive {
+
+  background: red;
+
+} 
+
+
+.pending {
+
+  background: orange;
+
+  color: black;
+
+}
+
+.progress {
+
+  background: blue;
+
+}
+
+.active {
+
+  background: green;
+
+}
+ 
+
+.edit {
+
+  background: limegreen;
+
+  margin-right: 5px;
+
+}
+
+.delete {
+
+  background: tomato;
+
+}
+
+.form-box {
+
+  max-width: 400px;
+
+  margin: auto;
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+}
+
+.form-box input,
+
+.form-box select {
+
+  width: 100%;
+
+  margin: 10px 0;
+
+  padding: 10px;
+
+}
+
+.btn-group {
+
+  display: flex;
+
+  justify-content: space-between;
+
+}
+
+
+.save {
+
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+
+  border: none;
+
+  padding: 10px;
+
+  border-radius: 6px;
+
+  color: white;
+
+  box-shadow: 0 0 10px cyan;
+
+}
+
+/* CANCEL BUTTON */
+
+.cancel {
+
+  background: #ef4444;
+
+  border: none;
+
+  padding: 10px;
+
+  border-radius: 6px;
+
+  color: white;
+
+}
+ 

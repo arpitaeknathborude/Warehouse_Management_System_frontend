@@ -1,0 +1,102 @@
+<div class="page">
+  @if (!showForm()) {
+    <div class="card">
+      <div class="header">
+        <h2>PutAway Task List</h2>
+        <button class="create-btn" (click)="openForm()">+ Create Task</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Receipt</th>
+            <th>Item</th>
+            <th>Bin</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of tasks(); track t.taskID) {
+            <tr>
+              <td>{{ getReceiptName(t.receiptID) }}</td>
+              <td>{{ getItemName(t.itemID) }}</td>
+              <td>{{ getBinName(t.targetBinID) }}</td>
+              <td>{{ t.quantity }}</td>
+              <td>
+                <span class="badge"
+                  [class.pending]="t.status === 'Pending'"
+                  [class.progress]="t.status === 'InProgress'"
+                  [class.active]="t.status === 'Completed'">
+                  {{ t.status }}
+                </span>
+              </td>
+              <td>
+                <button class="edit" (click)="edit(t)">Edit</button>
+                <button class="delete" (click)="delete(t.taskID)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 20px;">
+                No PutAway tasks found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (showForm()) {
+    <div class="form-box">
+      <h2>{{ isEdit() ? 'Edit Task' : 'Create Task' }}</h2>
+
+      <label>Receipt</label>
+      <select [(ngModel)]="formData.receiptID">
+        <option value="" disabled>Select Receipt</option>
+        @for (r of receipts(); track r.receiptID) {
+          <option [value]="r.receiptID">
+            {{ r.receiptNumber || ('Receipt ' + r.receiptID) }}
+          </option>
+        }
+      </select>
+
+      <label>Item</label>
+      <select [(ngModel)]="formData.itemID">
+        <option value="" disabled>Select Item</option>
+        @for (i of items(); track i.itemID) {
+          <option [value]="i.itemID">
+            {{ i.name }}
+          </option>
+        }
+      </select>
+
+      <label>Bin Location</label>
+      <select [(ngModel)]="formData.targetBinID">
+        <option value="" disabled>Select Bin</option>
+        @for (b of bins(); track b.binID) {
+          <option [value]="b.binID">
+            {{ b.code }} (Zone {{ b.zoneID }})
+          </option>
+        }
+      </select>
+
+      <label>Quantity</label>
+      <input type="number" [(ngModel)]="formData.quantity" placeholder="Enter Quantity">
+
+      <label>Status</label>
+      <select [(ngModel)]="formData.status">
+        <option value="Pending">Pending</option>
+        <option value="InProgress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <div class="btn-group">
+        <button class="save" (click)="save()">Save</button>
+        <button class="cancel" (click)="showForm.set(false)">Cancel</button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,98 @@
+/* PAGE BACKGROUND */
+.container {
+  background: #0f172a;
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+ 
+/* HEADER */
+h2 {
+  margin-bottom: 10px;
+}
+ 
+/* CREATE BUTTON */
+button {
+  background: linear-gradient(90deg, #00c6ff, #4facfe);
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+ 
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-radius: 12px;
+  overflow: hidden;
+}
+ 
+/* HEADER STRIP */
+thead {
+  background: rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(6px);
+}
+ 
+/* HEADER TEXT */
+th {
+  padding: 12px;
+  text-align: left;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+ 
+/* DATA */
+td {
+  padding: 12px;
+  color: #cbd5f5;
+}
+ 
+/* ROW HOVER */
+tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+ 
+/* STATUS COLORS */
+td:nth-child(3) {
+  font-weight: bold;
+}
+ 
+/* EDIT BUTTON */
+button:nth-child(1) {
+  background: limegreen;
+  margin-right: 5px;
+}
+ 
+/* DELETE BUTTON */
+button:nth-child(2) {
+  background: tomato;
+}
+ 
+/* FORM BOX */
+div[ng-reflect-ng-if] {
+  width: 350px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 20px;
+  border-radius: 10px;
+}
+ 
+/* INPUT */
+input, select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+ 
+/* SAVE BUTTON */
+div[ng-reflect-ng-if] button {
+  background: #00c6ff;
+}
+ 

@@ -1,0 +1,28 @@
+<div class="container">
+  <h2>Audit Logs</h2>
+ 
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Action</th>
+        <th>Resource</th>
+        <th>Metadata</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+ 
+    <tbody>
+      <tr *ngFor="let log of logs()">
+        <td>{{ log.auditID }}</td>
+        <td>{{ log.userID }}</td>
+        <td>{{ log.action }}</td>
+        <td>{{ log.resource }}</td>
+        <td>{{ log.metadata }}</td>
+        <td>{{ log.timestamp | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+ 
